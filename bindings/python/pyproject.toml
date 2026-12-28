@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 [build-system]
 requires = ["maturin==1.12.3"]
-build-backend = "maturin"
+build-backend = "meshnavo_build"
+backend-path = ["."]
 
 [project]
 name = "meshnavo"
@@ -14,7 +15,10 @@ license-files = ["LICENSE-MIT", "LICENSE-APACHE", "THIRD_PARTY.txt", "RUST-COPYR
 [tool.maturin]
 module-name = "meshnavo._native"
 python-source = "python"
-include = [{ path = "sboms/*.cyclonedx.json", format = "sdist" }]
+include = [
+    { path = "sboms/*.cyclonedx.json", format = "sdist" },
+    { path = "meshnavo_build.py", format = "sdist" },
+]
 
 [tool.maturin.sbom]
 rust = false

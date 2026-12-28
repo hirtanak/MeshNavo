@@ -66,20 +66,23 @@ def verify_sbom(data, packages):
             "Wheel SBOM dependency graph differs from Cargo.lock")
 
 
-def verify_native_paths(archive):
+def verify_native_binary(native, name):
     # Search native string data, including UTF-16 paths emitted on Windows.
     # /rustc/<commit>/ is a virtual prefix in the prebuilt standard library.
     absolute = re.compile(
         rb"(?i)(?:\b[A-Z]:[/\\]|\\\\[A-Za-z0-9_.-]+\\[A-Za-z0-9_.$-]+\\|"
-        rb"(?:^|[^A-Za-z0-9_./\\-])/(?:Users|home|private|tmp|var|root|workspace|opt|build|mnt)/)"
+        rb"(?:^|[^A-Za-z0-9_./\\-])/(?:Users|home|private|tmp|var|root|workspace|opt|build|mnt|Volumes)/)"
     )
+    wide = re.findall(rb"(?:[ -~]\x00){6,}", native)
+    require(not absolute.search(native) and not any(
+        absolute.search(value[::2]) for value in wide
+    ), "Native binary contains an absolute build path: " + str(name))
+
+
+def verify_native_paths(archive):
     for name in archive.namelist():
         if name.endswith((".so", ".pyd", ".dylib", ".dll")):
-            native = archive.read(name)
-            wide = re.findall(rb"(?:[ -~]\x00){6,}", native)
-            require(not absolute.search(native) and not any(
-                absolute.search(value[::2]) for value in wide
-            ), "Native binary contains an absolute build path: " + name)
+            verify_native_binary(archive.read(name), name)
 
 
 def verify(wheel, *, install=False):
@@ -132,8 +135,16 @@ if __name__ == "__main__":
     selection.add_argument("wheel", nargs="?", type=Path)
     selection.add_argument("--install-from", type=Path, metavar="WHEEL_DIRECTORY",
                            help="verify and install the single wheel in the directory, then test it")
+    selection.add_argument("--installed-native", action="store_true",
+                           help="check the installed native module for build paths")
     args = parser.parse_args()
-    if args.install_from is None:
+    if args.installed_native:
+        from importlib.util import find_spec
+
+        native = Path(find_spec("meshnavo._native").origin)
+        verify_native_binary(native.read_bytes(), native)
+        print("Verified installed native module has no absolute build paths")
+    elif args.install_from is None:
         verify(args.wheel)
     else:
         wheels = list(args.install_from.glob("*.whl"))
