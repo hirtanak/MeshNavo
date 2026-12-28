@@ -1,0 +1,14 @@
+.venv/
+.audit/
+__pycache__/
+*.py[cod]
+/build/
+/dist/
+/target/
+/.env
+/bindings/python/target/
+
+# Local notes and security reviews
+/docs/thread-notes.local.md
+/local-review/
+/local.env

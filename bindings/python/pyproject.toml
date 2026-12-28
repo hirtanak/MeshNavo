@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[build-system]
+requires = ["maturin==1.12.3"]
+build-backend = "maturin"
+
+[project]
+name = "meshnavo"
+dynamic = ["version"]
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.4.2,<3"]
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE", "THIRD_PARTY.txt", "RUST-COPYRIGHT.html"]
+
+[tool.maturin]
+module-name = "meshnavo._native"
+python-source = "python"
+include = [{ path = "sboms/*.cyclonedx.json", format = "sdist" }]
+
+[tool.maturin.sbom]
+rust = false
+include = ["sboms/meshnavo-python.cyclonedx.json", "sboms/meshnavo-rust-runtime.cyclonedx.json"]

@@ -1,0 +1,436 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "bom-ref": "rust-runtime@1.100.1",
+      "name": "Rust standard library runtime",
+      "version": "1.100.1",
+      "description": "Supplemental inventory for the v0.5.0 macOS arm64 and Linux arm64 distribution candidates. Windows wheels are outside this release scope. Possible inlined components are identified separately; the Cargo lock graph is recorded in the Python SBOM.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/rust-lang/rust/tree/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library"
+        }
+      ],
+      "properties": [
+        {
+          "name": "meshnavo:rustc-commit",
+          "value": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf"
+        }
+      ],
+      "components": [
+        {
+          "type": "library",
+          "bom-ref": "rust-runtime/alloc@1.100.1",
+          "name": "alloc",
+          "version": "1.100.1",
+          "licenses": [
+            {
+              "expression": "Apache-2.0 OR MIT"
+            }
+          ],
+          "properties": [
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-apple-darwin"
+            },
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-unknown-linux-gnu"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "bom-ref": "rust-runtime/core@1.100.1",
+          "name": "core",
+          "version": "1.100.1",
+          "licenses": [
+            {
+              "expression": "(Apache-2.0 OR MIT) AND Unicode-3.0"
+            }
+          ],
+          "properties": [
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-apple-darwin"
+            },
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-unknown-linux-gnu"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "bom-ref": "rust-runtime/panic_unwind@1.100.1",
+          "name": "panic_unwind",
+          "version": "1.100.1",
+          "licenses": [
+            {
+              "expression": "Apache-2.0 OR MIT"
+            }
+          ],
+          "properties": [
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-apple-darwin"
+            },
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-unknown-linux-gnu"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "bom-ref": "rust-runtime/std@1.100.1",
+          "name": "std",
+          "version": "1.100.1",
+          "licenses": [
+            {
+              "expression": "Apache-2.0 OR MIT"
+            }
+          ],
+          "properties": [
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-apple-darwin"
+            },
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-unknown-linux-gnu"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "bom-ref": "rust-runtime/compiler_builtins@0.1.160",
+          "name": "compiler_builtins",
+          "version": "0.1.160",
+          "licenses": [
+            {
+              "expression": "MIT AND Apache-2.0 WITH LLVM-exception AND (MIT OR Apache-2.0)"
+            }
+          ],
+          "properties": [
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-unknown-linux-gnu"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "bom-ref": "rust-runtime/addr2line@0.27.1",
+          "name": "addr2line",
+          "version": "0.27.1",
+          "licenses": [
+            {
+              "expression": "Apache-2.0 OR MIT"
+            }
+          ],
+          "properties": [
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-apple-darwin"
+            },
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-unknown-linux-gnu"
+            }
+          ],
+          "purl": "pkg:cargo/addr2line@0.27.1",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "e567177890eb1617b1f774005b66b26b2377afd138a2ca37aae7d8f0c81429d4"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "bom-ref": "rust-runtime/adler2@2.0.1",
+          "name": "adler2",
+          "version": "2.0.1",
+          "licenses": [
+            {
+              "expression": "0BSD OR MIT OR Apache-2.0"
+            }
+          ],
+          "properties": [
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-unknown-linux-gnu"
+            }
+          ],
+          "purl": "pkg:cargo/adler2@2.0.1",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "bom-ref": "rust-runtime/gimli@0.34.0",
+          "name": "gimli",
+          "version": "0.34.0",
+          "licenses": [
+            {
+              "expression": "MIT OR Apache-2.0"
+            }
+          ],
+          "properties": [
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-apple-darwin"
+            },
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-unknown-linux-gnu"
+            }
+          ],
+          "purl": "pkg:cargo/gimli@0.34.0",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "1033caf0b349c518623b5396bfb2cf0bddf44f0306d543a250e5743297aafd10"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "bom-ref": "rust-runtime/hashbrown@0.17.1",
+          "name": "hashbrown",
+          "version": "0.17.1",
+          "licenses": [
+            {
+              "expression": "MIT OR Apache-2.0"
+            }
+          ],
+          "properties": [
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-apple-darwin"
+            },
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-unknown-linux-gnu"
+            }
+          ],
+          "purl": "pkg:cargo/hashbrown@0.17.1",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "bom-ref": "rust-runtime/miniz_oxide@0.9.1",
+          "name": "miniz_oxide",
+          "version": "0.9.1",
+          "licenses": [
+            {
+              "expression": "MIT OR Zlib OR Apache-2.0"
+            }
+          ],
+          "properties": [
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-unknown-linux-gnu"
+            }
+          ],
+          "purl": "pkg:cargo/miniz_oxide@0.9.1",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "b63fbc4a50860e98e7b2aa7804ded1db5cbc3aff9193adaff57a6931bf7c4b4c"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "bom-ref": "rust-runtime/object@0.39.1",
+          "name": "object",
+          "version": "0.39.1",
+          "licenses": [
+            {
+              "expression": "Apache-2.0 OR MIT"
+            }
+          ],
+          "properties": [
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-apple-darwin"
+            },
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-unknown-linux-gnu"
+            }
+          ],
+          "purl": "pkg:cargo/object@0.39.1",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "2e5a6c098c7a3b6547378093f5cc30bc54fd361ce711e05293a5cc589562739b"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "bom-ref": "rust-runtime/rustc-demangle@0.1.28",
+          "name": "rustc-demangle",
+          "version": "0.1.28",
+          "licenses": [
+            {
+              "expression": "MIT OR Apache-2.0"
+            }
+          ],
+          "properties": [
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-apple-darwin"
+            },
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-unknown-linux-gnu"
+            }
+          ],
+          "purl": "pkg:cargo/rustc-demangle@0.1.28",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "b74b56ffa8bb2830709a538c2cbcae9aa062db0d2a42563bfb09bdaae44020eb"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "bom-ref": "native-runtime/glibc startup and nonshared objects@2.28-251.el8_10.55.1",
+          "name": "glibc startup and nonshared objects",
+          "version": "2.28-251.el8_10.55.1",
+          "description": "glibc-devel aarch64: libc_nonshared.a (stat64 and fstat64 members), crti.o and crtn.o.",
+          "licenses": [
+            {
+              "expression": "LGPL-2.1-or-later"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "other",
+              "url": "https://vault.almalinux.org/8.10/BaseOS/Source/Packages/glibc-2.28-251.el8_10.55.1.src.rpm"
+            }
+          ],
+          "properties": [
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-unknown-linux-gnu"
+            },
+            {
+              "name": "meshnavo:redistribution-review",
+              "value": "Approved for the audited manylinux 2.28 arm64 build and listed objects only"
+            },
+            {
+              "name": "meshnavo:license-exception",
+              "value": "Per-file compiled-code linking exception confirmed in the AlmaLinux source RPM"
+            },
+            {
+              "name": "meshnavo:approval-by",
+              "value": "hirtanak"
+            },
+            {
+              "name": "meshnavo:approval-date",
+              "value": "2026-12-27"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "bom-ref": "native-runtime/GCC startup objects@14.2.1-11.el8_10",
+          "name": "GCC startup objects",
+          "version": "14.2.1-11.el8_10",
+          "description": "gcc-toolset-14-gcc aarch64: crtbeginS.o and crtendS.o.",
+          "licenses": [
+            {
+              "expression": "GPL-3.0-or-later WITH GCC-exception-3.1"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "other",
+              "url": "https://vault.almalinux.org/8.10/AppStream/Source/Packages/gcc-toolset-14-gcc-14.2.1-11.el8_10.src.rpm"
+            },
+            {
+              "type": "other",
+              "url": "https://www.gnu.org/licenses/gcc-exception-3.1.html"
+            }
+          ],
+          "properties": [
+            {
+              "name": "meshnavo:linked-target",
+              "value": "aarch64-unknown-linux-gnu"
+            },
+            {
+              "name": "meshnavo:redistribution-review",
+              "value": "Approved for the audited manylinux 2.28 arm64 build and listed objects only"
+            },
+            {
+              "name": "meshnavo:approval-by",
+              "value": "hirtanak"
+            },
+            {
+              "name": "meshnavo:approval-date",
+              "value": "2026-12-27"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "bom-ref": "native-runtime/memchr@2.8.3",
+          "name": "memchr",
+          "version": "2.8.3",
+          "description": "Rust toolchain lock; the Linux link map lists the archive, but retained or inlined code has not been established.",
+          "licenses": [
+            {
+              "expression": "Unlicense OR MIT"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "other",
+              "url": "https://crates.io/crates/memchr/2.8.3"
+            }
+          ],
+          "properties": [
+            {
+              "name": "meshnavo:possible-inlined-target",
+              "value": "aarch64-unknown-linux-gnu"
+            }
+          ],
+          "purl": "pkg:cargo/memchr@2.8.3",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "rust-runtime@1.100.1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[workspace]
+members = ["crates/core", "crates/engine", "crates/meshnavo", "modules/diagnostics", "modules/mesh1d", "modules/mesh2d", "modules/mesh3d", "compatibility/gmsh/msh"]
+resolver = "3"
+default-members = ["crates/meshnavo"]
+
+[workspace.package]
+version = "0.5.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"

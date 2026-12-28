@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[package]
+name = "meshnavo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+meshnavo-mesh1d = { path = "../../modules/mesh1d", optional = true }
+meshnavo-mesh2d = { path = "../../modules/mesh2d", optional = true }
+meshnavo-mesh3d = { path = "../../modules/mesh3d", optional = true }
+meshnavo-msh = { path = "../../compatibility/gmsh/msh", optional = true }
+meshnavo-core = { path = "../core" }
+meshnavo-engine = { path = "../engine" }
+meshnavo-diagnostics = { path = "../../modules/diagnostics", optional = true }
+
+[features]
+default = []
+mesh1d = ["dep:meshnavo-mesh1d"]
+mesh2d = ["dep:meshnavo-mesh2d"]
+mesh3d = ["dep:meshnavo-mesh3d"]
+msh = ["dep:meshnavo-msh"]
+diagnostics = ["dep:meshnavo-diagnostics"]
+
+[[bench]]
+name = "context"
+harness = false
+
+[[bench]]
+name = "msh"
+harness = false
+required-features = ["msh"]
+
+[[bench]]
+name = "generation"
+harness = false
+required-features = ["mesh1d", "mesh2d"]

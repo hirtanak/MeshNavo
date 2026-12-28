@@ -1,0 +1,14 @@
+# MeshNavo
+
+[日本語](README.ja.md)
+
+MeshNavo generates line, planar shell, and first-order tetrahedral meshes. The Rust workspace also includes a reader and writer for supported Gmsh MSH formats.
+
+```sh
+python -m pip install meshnavo==0.5.0
+cargo test --locked --workspace --all-features
+```
+
+PyPI provides macOS arm64 and manylinux 2.28 arm64 wheels and a source distribution. See the [PyPI release page](https://pypi.org/project/meshnavo/0.5.0/) for available files.
+
+MeshNavo is available under the [MIT License](LICENSE-MIT) or the [Apache License 2.0](LICENSE-APACHE). The software is provided AS IS under those terms. See the [third-party notices](bindings/python/THIRD_PARTY.txt) for Python distribution components.

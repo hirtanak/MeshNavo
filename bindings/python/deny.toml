@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[licenses]
+allow = ["MIT", "Apache-2.0", "Unicode-3.0", "Apache-2.0 WITH LLVM-exception"]
+unused-allowed-license = "allow"
+[bans]
+multiple-versions = "deny"
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
