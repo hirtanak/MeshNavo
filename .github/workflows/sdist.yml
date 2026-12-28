@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name: sdist build paths
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sdist:
+    name: sdist (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, ubuntu-24.04-arm]
+    env:
+      RUSTUP_TOOLCHAIN: "1.100.1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Check runner and install Rust
+        shell: bash
+        run: |
+          case "$(uname -m)" in
+            arm64|aarch64) uname -sm ;;
+            *) echo "An arm64 runner is required" >&2; exit 1 ;;
+          esac
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          rustc --version
+          python --version
+      - name: Build and install the sdist in separate virtual environments
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/sdist-build"
+          builder="$RUNNER_TEMP/sdist-build/bin/python"
+          "$builder" -m pip install "maturin==1.12.3"
+          "$builder" -m maturin sdist --manifest-path bindings/python/Cargo.toml --out "$RUNNER_TEMP/sdist"
+
+          python -m venv "$RUNNER_TEMP/sdist-install"
+          installer="$RUNNER_TEMP/sdist-install/bin/python"
+          "$installer" -m pip install --no-cache-dir "$RUNNER_TEMP"/sdist/*.tar.gz
+      - name: Check native build paths and run the Python tests
+        shell: bash
+        run: |
+          python="$RUNNER_TEMP/sdist-install/bin/python"
+          "$python" tools/check_python.py --installed-native
+          "$python" -I -m unittest discover -s bindings/python/tests -v
