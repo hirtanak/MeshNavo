@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "meshnavo"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "meshnavo-core",
  "meshnavo-diagnostics",
@@ -17,46 +17,46 @@ dependencies = [
 
 [[package]]
 name = "meshnavo-core"
-version = "0.5.0"
+version = "0.5.1"
 
 [[package]]
 name = "meshnavo-diagnostics"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "meshnavo-core",
 ]
 
 [[package]]
 name = "meshnavo-engine"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "meshnavo-core",
 ]
 
 [[package]]
 name = "meshnavo-mesh1d"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "meshnavo-core",
 ]
 
 [[package]]
 name = "meshnavo-mesh2d"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "meshnavo-core",
 ]
 
 [[package]]
 name = "meshnavo-mesh3d"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "meshnavo-core",
 ]
 
 [[package]]
 name = "meshnavo-msh"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "meshnavo-core",
 ]

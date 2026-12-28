@@ -16,7 +16,7 @@ checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 
 [[package]]
 name = "meshnavo"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "meshnavo-core",
  "meshnavo-engine",
@@ -27,39 +27,39 @@ dependencies = [
 
 [[package]]
 name = "meshnavo-core"
-version = "0.5.0"
+version = "0.5.1"
 
 [[package]]
 name = "meshnavo-engine"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "meshnavo-core",
 ]
 
 [[package]]
 name = "meshnavo-mesh1d"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "meshnavo-core",
 ]
 
 [[package]]
 name = "meshnavo-mesh2d"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "meshnavo-core",
 ]
 
 [[package]]
 name = "meshnavo-mesh3d"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "meshnavo-core",
 ]
 
 [[package]]
 name = "meshnavo-python"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "meshnavo",
  "pyo3",

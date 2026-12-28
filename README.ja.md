@@ -4,6 +4,8 @@
 
 MeshNavo は線、平面シェル、一次四面体のメッシュを生成します。Rust ワークスペースには、対応する Gmsh MSH 形式の読み書き機能も含まれます。
 
+このソースツリーは 0.5.1 です。次のインストールコマンドでは、PyPI で公開済みの 0.5.0 を指定します。
+
 ```sh
 python -m pip install meshnavo==0.5.0
 cargo test --locked --workspace --all-features

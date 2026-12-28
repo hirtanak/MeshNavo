@@ -4,6 +4,8 @@
 
 MeshNavo generates line, planar shell, and first-order tetrahedral meshes. The Rust workspace also includes a reader and writer for supported Gmsh MSH formats.
 
+This source tree is version 0.5.1. The PyPI install command below uses the published version 0.5.0.
+
 ```sh
 python -m pip install meshnavo==0.5.0
 cargo test --locked --workspace --all-features
